@@ -1,0 +1,37 @@
+type: tool
+name: create_modu_task
+defer_loading: true
+disable_parallel: true
+search_hint: 魔都封面 图片理解任务 任务 新增 创建 保存 配置
+description: 创建图片理解任务。必须先生成完整预览并取得用户明确确认。
+input_schema:
+  type: object
+  properties:
+    task_name: {type: string, description: 任务名称。}
+    task_type: {type: integer, enum: [0, 1], description: 0-长期任务，1-短期任务。}
+    question_id: {type: string, description: Prompt 模板 ID，多个用英文逗号分隔。}
+    device_source:
+      type: integer
+      enum: [1, 2, 3, 4, 99]
+      description: 1-快照分组，2-预案，3-设备角色，4-轻应用专题，99-共享任务。
+    device_group_id: {type: string, default: "", description: 设备分组编号，多个用英文逗号分隔。}
+    remark: {type: string, default: "", description: 任务描述。}
+    big_model_type: {type: [integer, "null"], enum: [0, 1, null], description: 0-魔都 AI，1-MASS 大模型。}
+    concurrent_num: {type: [integer, "null"], minimum: 1, description: 任务并发数。}
+    cycle_interval: {type: [integer, "null"], minimum: 1, description: 循环间隔，单位分钟。}
+    device_count: {type: [integer, "null"], minimum: 0, description: 设备数量。}
+    start_time: {type: string, default: "", description: 轮巡开始时间，保持页面接口所用格式。}
+    end_time: {type: string, default: "", description: 轮巡结束时间，保持页面接口所用格式。}
+    prefer_day_permanent: {type: [integer, "null"], enum: [0, 1, null], description: 是否优先使用白天永久桶。}
+    quality:
+      type: string
+      default: ""
+      description: 质量诊断项，多个用英文逗号拼接，如 black,bright,blurred。
+    snapshot_storage_config: {type: [integer, "null"], description: -1 不存储，-99 永久存储，或后端支持的配置值。}
+    confirmed:
+      type: boolean
+      default: false
+      description: 仅当用户已明确确认当前完全相同的操作预览时设为 true。
+  required: [task_name, task_type, question_id, device_source]
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

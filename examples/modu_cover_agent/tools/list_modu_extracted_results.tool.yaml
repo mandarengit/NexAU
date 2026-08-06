@@ -1,0 +1,36 @@
+type: tool
+name: list_modu_extracted_results
+defer_loading: true
+search_hint: 魔都封面 成果提取 告警数据 正向命中 查询 列表
+description: >-
+  查询魔都封面成果提取（告警数据）列表。全量回答中的有效正向命中会形成告警数据；
+  可按任务名称、指标名称和指标类型筛选，返回成果数量、更新时间和推送状态等实时后台数据。
+input_schema:
+  type: object
+  properties:
+    page_num:
+      type: integer
+      description: 页码，从 1 开始。
+      default: 1
+      minimum: 1
+    page_size:
+      type: integer
+      description: 每页数量，最大 50。
+      default: 10
+      minimum: 1
+      maximum: 50
+    task_name:
+      type: string
+      description: 任务名称，可为空。
+      default: ""
+    index_name:
+      type: string
+      description: 指标名称，可为空。
+      default: ""
+    period_type:
+      type: [integer, "null"]
+      description: 指标类型，0 为智能打标，1 为智能发现；不传表示全部。
+      enum: [0, 1, null]
+      default: null
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

@@ -1,0 +1,37 @@
+type: tool
+name: list_modu_tasks
+defer_loading: true
+search_hint: 魔都封面 图片理解任务 任务 查询 列表 开启 关闭
+description: >-
+  查询魔都封面图片理解任务列表。可按任务名称和任务开关状态筛选，
+  返回任务状态、设备数量、发送数量、模型和执行时间等实时后台数据。
+input_schema:
+  type: object
+  properties:
+    page_num:
+      type: integer
+      description: 页码，从 1 开始。
+      default: 1
+      minimum: 1
+    page_size:
+      type: integer
+      description: 每页数量，最大 50。
+      default: 10
+      minimum: 1
+      maximum: 50
+    task_name:
+      type: string
+      description: 任务名称，可为空，支持后端提供的模糊查询语义。
+      default: ""
+    task_switch:
+      type:
+        - integer
+        - "null"
+      description: 任务开关状态，0 表示关闭，1 表示开启；不传表示全部。
+      enum:
+        - 0
+        - 1
+        - null
+      default: null
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

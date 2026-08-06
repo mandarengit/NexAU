@@ -1,0 +1,23 @@
+type: tool
+name: register_modu_indicator_model
+defer_loading: true
+disable_parallel: true
+search_hint: 魔都封面 指标 注册 模型 绑定 modelCode
+description: >-
+  为已有指标绑定已有模型，或注册并绑定新模型。model_code 与 model_name 必须二选一。
+  首次调用只生成预览，用户明确确认后才能执行。
+input_schema:
+  type: object
+  properties:
+    indicator_id: {type: integer, description: 指标真实主键 ID。}
+    model_code: {type: string, default: "", description: 已有模型编码；注册新模型时留空。}
+    model_name: {type: string, default: "", description: 新模型名称；绑定已有模型时留空。}
+    model_description: {type: string, default: "", description: 新模型介绍，建议不超过 100 字。}
+    model_image_url: {type: string, default: "", description: 新模型效果图 URL。}
+    confirmed:
+      type: boolean
+      default: false
+      description: 仅当用户已明确确认当前完全相同的操作预览时设为 true。
+  required: [indicator_id]
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

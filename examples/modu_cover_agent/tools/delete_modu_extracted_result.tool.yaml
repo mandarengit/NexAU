@@ -1,0 +1,17 @@
+type: tool
+name: delete_modu_extracted_result
+defer_loading: true
+disable_parallel: true
+search_hint: 魔都封面 成果提取 告警数据 删除 移除
+description: 删除指定成果提取记录。必须先查询真实 ID、展示预览并取得用户明确确认。
+input_schema:
+  type: object
+  properties:
+    result_id: {type: integer, description: 成果提取记录真实主键 ID。}
+    confirmed:
+      type: boolean
+      default: false
+      description: 仅当用户已明确确认当前完全相同的删除预览时设为 true。
+  required: [result_id]
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

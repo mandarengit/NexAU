@@ -1,0 +1,41 @@
+type: tool
+name: list_modu_indicators
+defer_loading: true
+search_hint: 魔都封面 指标 查询 列表 智能发现 智能打标 机器找点
+description: >-
+  查询魔都封面指标列表。可按指标名称、指标类型和创建人筛选，
+  并可按检索次数排序，返回实时后台指标数据。
+input_schema:
+  type: object
+  properties:
+    page_num:
+      type: integer
+      description: 页码，从 1 开始。
+      default: 1
+      minimum: 1
+    page_size:
+      type: integer
+      description: 每页数量，最大 50。
+      default: 10
+      minimum: 1
+      maximum: 50
+    index_name:
+      type: string
+      description: 指标名称，可为空。
+      default: ""
+    period_type:
+      type: [integer, "null"]
+      description: 指标类型，0 为智能打标，1 为智能发现，2 为机器找点；不传表示全部。
+      enum: [0, 1, 2, null]
+      default: null
+    create_user:
+      type: string
+      description: 创建人，可为空。
+      default: ""
+    sort_by_search_count:
+      type: [integer, "null"]
+      description: 按检索次数排序，1 为降序，2 为升序；不传则不指定排序。
+      enum: [1, 2, null]
+      default: null
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

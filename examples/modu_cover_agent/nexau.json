@@ -1,0 +1,10 @@
+{
+  "agents": {
+    "modu_cover_agent": "agent.yaml"
+  },
+  "excluded": [
+    ".nexau/",
+    ".env",
+    "__pycache__/"
+  ]
+}

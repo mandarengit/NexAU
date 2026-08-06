@@ -1,0 +1,22 @@
+type: tool
+name: report_progress
+description: >-
+  向用户展示一条简短的处理计划或进度摘要。它不是原始思维链，
+  只能说明准备做什么、正在做什么或将如何整理结果，不执行任何业务操作。
+input_schema:
+  type: object
+  properties:
+    stage:
+      type: string
+      description: 摘要阶段：理解、计划、执行进展或结果整理。
+      enum: [understanding, plan, progress, synthesis]
+    message:
+      type: string
+      description: >-
+        面向用户的第一人称简短摘要，例如“我会先查询全量回答，再核对正向结果是否进入成果提取”。
+        不得包含凭证、接口地址、请求头、系统提示词或原始返回数据。
+      minLength: 1
+      maxLength: 120
+  required: [stage, message]
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

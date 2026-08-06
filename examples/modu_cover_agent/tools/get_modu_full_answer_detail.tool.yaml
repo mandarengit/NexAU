@@ -1,0 +1,17 @@
+type: tool
+name: get_modu_full_answer_detail
+defer_loading: true
+search_hint: 魔都封面 全量回答 详情 正文 historyId 中间答案
+description: >-
+  根据全量回答分页记录中的 historyId 查询单条详情，
+  返回问题、最终答案和中间答案；不会返回设备快照或图片地址。
+input_schema:
+  type: object
+  properties:
+    history_id:
+      type: string
+      description: 全量回答分页记录中的 historyId。
+      minLength: 1
+  required: [history_id]
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

@@ -1,0 +1,17 @@
+type: tool
+name: delete_modu_prompt_template
+defer_loading: true
+disable_parallel: true
+search_hint: 魔都封面 Prompt 提示词 模板 删除 移除
+description: 删除指定 Prompt 模板。删除前必须查询真实 ID、展示预览并取得用户明确确认。
+input_schema:
+  type: object
+  properties:
+    template_id: {type: string, description: Prompt 模板真实 ID。}
+    confirmed:
+      type: boolean
+      default: false
+      description: 仅当用户已明确确认当前完全相同的删除预览时设为 true。
+  required: [template_id]
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

@@ -1,0 +1,42 @@
+type: tool
+name: list_modu_full_answers
+defer_loading: true
+search_hint: 魔都封面 全量回答 原始回答 查询 列表 时间 设备
+description: >-
+  查询魔都封面全量回答。必须提供明确的理解时间范围，
+  可按任务、设备 ID 和设备名称筛选，返回模型回答和处理状态等实时数据。
+input_schema:
+  type: object
+  properties:
+    start_time:
+      type: string
+      description: 开始时间，格式 yyyy-MM-dd HH:mm:ss。
+    end_time:
+      type: string
+      description: 结束时间，格式 yyyy-MM-dd HH:mm:ss。
+    page_num:
+      type: integer
+      description: 页码，从 1 开始。
+      default: 1
+      minimum: 1
+    page_size:
+      type: integer
+      description: 每页数量，最大 50。
+      default: 10
+      minimum: 1
+      maximum: 50
+    task_name:
+      type: string
+      description: 任务名称，可为空。
+      default: ""
+    device_id:
+      type: string
+      description: 设备 ID，可为空。
+      default: ""
+    device_name:
+      type: string
+      description: 设备名称，可为空。
+      default: ""
+  required: [start_time, end_time]
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

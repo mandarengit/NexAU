@@ -1,0 +1,31 @@
+type: tool
+name: list_modu_prompt_templates
+defer_loading: true
+search_hint: 魔都封面 Prompt 提示词 模板 查询 列表 指标
+description: >-
+  查询魔都封面 Prompt 模板列表。可按关联指标 ID 和模板名称筛选，
+  返回模板配置和经过长度控制的 Prompt 内容。
+input_schema:
+  type: object
+  properties:
+    page_num:
+      type: integer
+      description: 页码，从 1 开始。
+      default: 1
+      minimum: 1
+    page_size:
+      type: integer
+      description: 每页数量，最大 50。
+      default: 10
+      minimum: 1
+      maximum: 50
+    indicator_id:
+      type: string
+      description: 关联指标 ID；可为空。
+      default: ""
+    template_name:
+      type: string
+      description: Prompt 模板名称；可为空。
+      default: ""
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

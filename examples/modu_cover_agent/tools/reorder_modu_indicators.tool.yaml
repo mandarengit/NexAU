@@ -1,0 +1,26 @@
+type: tool
+name: reorder_modu_indicators
+defer_loading: true
+disable_parallel: true
+search_hint: 魔都封面 指标 修改 顺序 排序 优先级 批量
+description: 批量调整指标优先级。必须先预览，用户明确确认后才能执行。
+input_schema:
+  type: object
+  properties:
+    items:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        properties:
+          id: {type: integer, description: 指标真实主键 ID。}
+          priority: {type: integer, description: 新优先级。}
+        required: [id, priority]
+        additionalProperties: false
+    confirmed:
+      type: boolean
+      default: false
+      description: 仅当用户已明确确认当前完全相同的操作预览时设为 true。
+  required: [items]
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

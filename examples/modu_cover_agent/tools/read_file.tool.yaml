@@ -1,0 +1,21 @@
+type: tool
+name: read_file
+description: >-
+  读取指定文本文件。用于按需读取魔都封面 Skill 的领域参考资料；
+  文件较大时可通过 offset 和 limit 分段读取。
+input_schema:
+  type: object
+  properties:
+    file_path:
+      type: string
+      description: 要读取的文本文件路径。
+    offset:
+      type: number
+      description: 可选，开始读取的 0 基行号。
+    limit:
+      type: number
+      description: 可选，最多读取的行数。
+  required:
+    - file_path
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

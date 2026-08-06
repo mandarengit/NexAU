@@ -1,0 +1,97 @@
+type: agent
+name: modu_cover_agent
+description: 魔都封面业务配置与咨询助手，支持指标、二分类 Prompt、图片理解任务、全量回答和成果提取。
+
+system_prompt: ./systemprompt.md
+system_prompt_type: jinja
+tool_call_mode: structured
+max_iterations: 40
+max_context_tokens: 128000
+
+llm_config:
+  api_type: openai_chat_completion
+  model: ${env.LLM_MODEL}
+  base_url: ${env.LLM_BASE_URL}
+  api_key: ${env.LLM_API_KEY}
+  max_tokens: 8192
+  temperature: 0.2
+  stream: true
+
+tools:
+  - name: report_progress
+    yaml_path: ./tools/report_progress.tool.yaml
+    binding: custom_tools.progress:report_progress
+  - name: read_file
+    yaml_path: ./tools/read_file.tool.yaml
+    binding: nexau.archs.tool.builtin.file_tools:read_file
+  - name: list_modu_tasks
+    yaml_path: ./tools/list_modu_tasks.tool.yaml
+    binding: custom_tools.modu_cover_api:list_modu_tasks
+  - name: get_modu_task_detail
+    yaml_path: ./tools/get_modu_task_detail.tool.yaml
+    binding: custom_tools.modu_cover_api:get_modu_task_detail
+  - name: create_modu_task
+    yaml_path: ./tools/create_modu_task.tool.yaml
+    binding: custom_tools.modu_cover_api:create_modu_task
+  - name: delete_modu_task
+    yaml_path: ./tools/delete_modu_task.tool.yaml
+    binding: custom_tools.modu_cover_api:delete_modu_task
+  - name: set_modu_task_switch
+    yaml_path: ./tools/set_modu_task_switch.tool.yaml
+    binding: custom_tools.modu_cover_api:set_modu_task_switch
+  - name: list_modu_indicators
+    yaml_path: ./tools/list_modu_indicators.tool.yaml
+    binding: custom_tools.modu_cover_api:list_modu_indicators
+  - name: create_modu_indicator
+    yaml_path: ./tools/create_modu_indicator.tool.yaml
+    binding: custom_tools.modu_cover_api:create_modu_indicator
+  - name: register_modu_indicator_model
+    yaml_path: ./tools/register_modu_indicator_model.tool.yaml
+    binding: custom_tools.modu_cover_api:register_modu_indicator_model
+  - name: reorder_modu_indicators
+    yaml_path: ./tools/reorder_modu_indicators.tool.yaml
+    binding: custom_tools.modu_cover_api:reorder_modu_indicators
+  - name: delete_modu_indicator
+    yaml_path: ./tools/delete_modu_indicator.tool.yaml
+    binding: custom_tools.modu_cover_api:delete_modu_indicator
+  - name: list_modu_prompt_templates
+    yaml_path: ./tools/list_modu_prompt_templates.tool.yaml
+    binding: custom_tools.modu_cover_api:list_modu_prompt_templates
+  - name: create_modu_prompt_template
+    yaml_path: ./tools/create_modu_prompt_template.tool.yaml
+    binding: custom_tools.modu_cover_api:create_modu_prompt_template
+  - name: reorder_modu_prompt_templates
+    yaml_path: ./tools/reorder_modu_prompt_templates.tool.yaml
+    binding: custom_tools.modu_cover_api:reorder_modu_prompt_templates
+  - name: delete_modu_prompt_template
+    yaml_path: ./tools/delete_modu_prompt_template.tool.yaml
+    binding: custom_tools.modu_cover_api:delete_modu_prompt_template
+  - name: list_modu_full_answers
+    yaml_path: ./tools/list_modu_full_answers.tool.yaml
+    binding: custom_tools.modu_cover_api:list_modu_full_answers
+  - name: get_modu_full_answer_detail
+    yaml_path: ./tools/get_modu_full_answer_detail.tool.yaml
+    binding: custom_tools.modu_cover_api:get_modu_full_answer_detail
+  - name: list_modu_extracted_results
+    yaml_path: ./tools/list_modu_extracted_results.tool.yaml
+    binding: custom_tools.modu_cover_api:list_modu_extracted_results
+  - name: delete_modu_extracted_result
+    yaml_path: ./tools/delete_modu_extracted_result.tool.yaml
+    binding: custom_tools.modu_cover_api:delete_modu_extracted_result
+  - name: set_modu_extracted_result_alarm_flag
+    yaml_path: ./tools/set_modu_extracted_result_alarm_flag.tool.yaml
+    binding: custom_tools.modu_cover_api:set_modu_extracted_result_alarm_flag
+
+skills:
+  - ./skills/modu-cover-business
+  - ./skills/modu-cover-indicator
+  - ./skills/modu-cover-prompt
+  - ./skills/modu-cover-task
+  - ./skills/modu-cover-answer
+  - ./skills/modu-cover-result
+
+middlewares:
+  - import: nexau.archs.main_sub.execution.middleware.context_compaction:ContextCompactionMiddleware
+    params:
+      max_context_tokens: 128000
+      threshold: 0.6

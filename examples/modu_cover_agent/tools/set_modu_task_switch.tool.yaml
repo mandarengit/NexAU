@@ -1,0 +1,18 @@
+type: tool
+name: set_modu_task_switch
+defer_loading: true
+disable_parallel: true
+search_hint: 魔都封面 图片理解任务 任务 开启 关闭 启用 停用 开关 修改状态
+description: 开启或关闭指定图片理解任务。必须先查详情、展示预览并取得用户明确确认。
+input_schema:
+  type: object
+  properties:
+    task_id: {type: string, description: 图片理解任务真实 task_id。}
+    task_switch: {type: integer, enum: [0, 1], description: 0-关闭，1-开启。}
+    confirmed:
+      type: boolean
+      default: false
+      description: 仅当用户已明确确认当前完全相同的状态变更预览时设为 true。
+  required: [task_id, task_switch]
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

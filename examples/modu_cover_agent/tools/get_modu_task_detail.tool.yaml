@@ -1,0 +1,12 @@
+type: tool
+name: get_modu_task_detail
+defer_loading: true
+search_hint: 魔都封面 图片理解任务 任务 详情 配置 查看
+description: 根据真实 task_id 查询一条图片理解任务的完整可见配置，供删除或启停前核对。
+input_schema:
+  type: object
+  properties:
+    task_id: {type: string, description: 图片理解任务真实 task_id。}
+  required: [task_id]
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

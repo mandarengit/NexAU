@@ -1,0 +1,24 @@
+type: tool
+name: create_modu_prompt_template
+defer_loading: true
+disable_parallel: true
+search_hint: 魔都封面 Prompt 提示词 模板 新增 创建 保存
+description: 新增魔都封面 Prompt 模板。必须先预览并取得用户明确确认。
+input_schema:
+  type: object
+  properties:
+    template_name: {type: string, description: 模板名称。}
+    indicator_id: {type: string, description: 关联指标的真实 ID。}
+    template_type: {type: integer, enum: [0, 1], description: 0-图生文，1-图生文+文生文。}
+    content: {type: string, description: 图生文模板内容。}
+    content1: {type: string, default: "", description: 文生文模板内容；类型为 1 时必填。}
+    template_variable: {type: string, default: "", description: 模板变量。}
+    icon: {type: string, default: "", description: 图标。}
+    priority: {type: [integer, "null"], description: 优先级。}
+    confirmed:
+      type: boolean
+      default: false
+      description: 仅当用户已明确确认当前完全相同的操作预览时设为 true。
+  required: [template_name, indicator_id, template_type, content]
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#
